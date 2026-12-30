@@ -35,6 +35,6 @@ merged_sources:
 
 ## 合并自收件箱 (已从 C:\eccom\前端项目 下四仓库读取 2026 年 Git/文件证据，)
 
-已从 C:\eccom\前端项目 下四仓库读取 2026 年 Git/文件证据，并写入 03-Knowledge/2026-work-git-evidence.md。
+已从 C:\eccom\前端项目 下四仓库读取 2026 年 Git/文件证据，并写入 03-Knowledge/2026 四项目 Git-代码佐证摘要.md。
 
 dgweb 无 Git；firefighting 约 61 条提交(sizhe)；zjzh 约 11 条；glue 约 6 条(切克切克)。

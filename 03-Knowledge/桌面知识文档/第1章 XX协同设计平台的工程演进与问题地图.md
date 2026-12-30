@@ -1,7 +1,7 @@
 ---
 id: knowledge-doc-25f5d782ae0dcbe6
 type: knowledge
-title: ch01
+title: 第1章 XX协同设计平台的工程演进与问题地图
 tags:
 - 知识文档
 - 藏经阁

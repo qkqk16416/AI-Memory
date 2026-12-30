@@ -15,7 +15,7 @@ from memory_core.frontmatter import (
 )
 from memory_core.merge import merge_bodies, should_merge
 from memory_core.paths import assert_writable_relative, iter_memory_files, repo_root
-from memory_core.textutil import contains_sensitive, slugify, summarize, today_str
+from memory_core.textutil import contains_sensitive, pick_note_filename, safe_filename, summarize, today_str
 
 
 @dataclass
@@ -184,7 +184,8 @@ class MemoryStore:
             "source": source,
             "status": "active",
         }
-        filename = f"{slugify(title, note_id)}.md"
+        inbox_dir = self.root / "00-Inbox"
+        filename = pick_note_filename(title.strip(), inbox_dir)
         rel = f"00-Inbox/{filename}"
         written = self._write_note(rel, meta, body if body.startswith("\n") else f"\n{body.strip()}\n")
         return {"ok": True, "id": note_id, "path": written}
@@ -207,7 +208,9 @@ class MemoryStore:
         if existing_path:
             rel = str(existing_path.relative_to(self.root)).replace("\\", "/")
         else:
-            rel = f"{folder}/{slugify(str(meta['title']), note_id)}.md"
+            target_dir = self.root / folder
+            filename = pick_note_filename(str(meta["title"]), target_dir)
+            rel = f"{folder}/{filename}"
         written = self._write_note(rel, meta, body if body.startswith("\n") else f"\n{body.strip()}\n")
         return {"ok": True, "id": note_id, "path": written, "created": existing_path is None}
 
@@ -294,7 +297,9 @@ class MemoryStore:
                 continue
 
             folder = TYPE_TO_DIR[target_type]
-            rel = f"{folder}/{slugify(note.title, note.id)}.md"
+            target_dir = self.root / folder
+            filename = pick_note_filename(note.title, target_dir)
+            rel = f"{folder}/{filename}"
             self._write_note(rel, incoming.meta, incoming.body)
             archive_target = self.root / "06-Archive" / "inbox" / path.name
             shutil.move(str(path), str(archive_target))

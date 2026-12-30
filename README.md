@@ -6,7 +6,7 @@
 
 ### 1. Obsidian
 
-用 Obsidian 打开本仓库根目录 `AI-Memory`。示例记忆在 `01-Profile/communication-style.md`。
+用 Obsidian 打开本仓库根目录 `AI-Memory`。示例记忆在 `01-Profile/沟通偏好.md`。
 
 ### 2. Python 环境
 

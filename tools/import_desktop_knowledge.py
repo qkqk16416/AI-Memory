@@ -10,7 +10,9 @@ if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
 from memory_core.store import MemoryStore
-from memory_core.textutil import slugify, today_str
+from memory_core.textutil import draft_title_from_body, safe_filename, today_str
+
+KNOWLEDGE_DIR = "03-Knowledge/桌面知识文档"
 
 SOURCE_ROOT = Path(r"C:\Users\ECCOM\Desktop\知识文档")
 SKIP_DIRS = {"_render_agent", "course-to-docm", "__pycache__"}
@@ -82,10 +84,26 @@ def doc_id_for(path: Path) -> str:
     return f"knowledge-doc-{digest}"
 
 
-def filename_for(path: Path) -> str:
-    rel = path.relative_to(SOURCE_ROOT)
-    base = slugify(f"{rel.parent.name}-{path.stem}", path.stem)
-    return f"{base}.md"
+def display_title(path: Path, raw: str) -> str:
+    stem = path.stem
+    if re.match(r"ch\d+", stem, re.I):
+        return draft_title_from_body(raw, stem)
+    return stem
+
+
+def note_relpath(title: str, taken: set[str]) -> str:
+    base = safe_filename(title)
+    candidate = f"{KNOWLEDGE_DIR}/{base}.md"
+    if candidate not in taken:
+        taken.add(candidate)
+        return candidate
+    index = 2
+    while True:
+        candidate = f"{KNOWLEDGE_DIR}/{base} ({index}).md"
+        if candidate not in taken:
+            taken.add(candidate)
+            return candidate
+        index += 1
 
 
 def tags_for(path: Path, title: str) -> list[str]:
@@ -131,15 +149,16 @@ def main() -> int:
     store = MemoryStore()
     created = 0
     skipped = 0
+    taken_paths: set[str] = set()
 
     for path in iter_source_files():
-        title = path.stem
         raw = extract_text(path)
         if not raw or len(raw.strip()) < 80:
             print(f"SKIP (no text): {path.name}")
             skipped += 1
             continue
 
+        title = display_title(path, raw)
         note_id = doc_id_for(path)
         meta = {
             "id": note_id,
@@ -151,7 +170,7 @@ def main() -> int:
             "status": "active",
         }
         body = distill_body(title, raw, path)
-        rel_path = f"03-Knowledge/{filename_for(path)}"
+        rel_path = note_relpath(title, taken_paths)
         store._write_note(rel_path, meta, body)
         created += 1
         print(f"OK: {path.relative_to(SOURCE_ROOT)}")

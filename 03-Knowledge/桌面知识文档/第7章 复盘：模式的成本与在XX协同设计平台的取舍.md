@@ -1,7 +1,7 @@
 ---
 id: knowledge-doc-9925d27b5f60b32b
 type: knowledge
-title: ch07
+title: 第7章 复盘：模式的成本与在XX协同设计平台的取舍
 tags:
 - 知识文档
 - 藏经阁

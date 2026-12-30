@@ -25,6 +25,6 @@ def memory_root(tmp_path: Path) -> Path:
     ):
         (tmp_path / name).mkdir(parents=True, exist_ok=True)
 
-    sample = ROOT / "01-Profile" / "communication-style.md"
-    shutil.copy(sample, tmp_path / "01-Profile" / "communication-style.md")
+    sample = ROOT / "01-Profile" / "沟通偏好.md"
+    shutil.copy(sample, tmp_path / "01-Profile" / "沟通偏好.md")
     return tmp_path

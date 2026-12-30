@@ -2,12 +2,16 @@
 id: project-ags-quicksight-2026
 type: project
 title: AGS QuickSight 数据展示定制化（2026）
-tags: [AGS, QuickSight, 数据, ETL, 2026]
+tags:
+- AGS
+- QuickSight
+- 数据
+- ETL
+- 2026
 updated: 2026-12-30
 source: manual
 status: active
 ---
-
 # AGS QuickSight 数据展示定制化（2026）
 
 ## 范围
