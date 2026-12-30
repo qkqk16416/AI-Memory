@@ -8,11 +8,11 @@ TOOLS_DIR = Path(__file__).resolve().parent
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from memory_core.store import MemoryStore
 
-mcp = FastMCP("ai-memory")
+mcp = MCPServer("ai-memory")
 store = MemoryStore()
 
 
