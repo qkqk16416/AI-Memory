@@ -49,6 +49,15 @@ python tools\process_inbox.py
 
 AI 读写规则见 [AGENTS.md](AGENTS.md)。
 
+### 5. 自动收纳（无需每次提醒）
+
+已启用两层自动捕获：
+
+1. **对话规则**（`.cursor/rules/memory-auto.mdc`）：助手在对话中静默 `write_inbox`
+2. **Cursor Hooks**（`.cursor/hooks.json`）：每轮 `stop` / 会话 `sessionEnd` 时从 transcript 蒸馏 → 收件箱 → 自动 `process_inbox`
+
+修改 hooks 后若未生效，请重启 Cursor，并在 **Hooks** 输出通道查看是否执行成功。
+
 ## 目录
 
 | 目录 | 用途 |

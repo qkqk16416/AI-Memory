@@ -9,9 +9,11 @@ This repository is the user's personal long-term memory vault. Markdown files ar
 
 ## When to write
 
+- **Silent auto-write is required.** Do not wait for the user to say “记到记忆库”.
 - Prefer `write_inbox` for new facts, preferences, project updates, conversation takeaways, or people context.
 - Use `upsert_memory` only when updating an existing note with a known `id`.
 - Do not write secrets: passwords, API keys, verification codes, ID numbers, or bank card numbers.
+- Do not announce every write unless the user asks about the vault.
 
 ## Categories
 
@@ -23,12 +25,8 @@ This repository is the user's personal long-term memory vault. Markdown files ar
 - `05-People` — people and collaboration context
 - `06-Archive` — archived or merged notes
 
-## After writing to inbox
+## Automatic pipeline
 
-Remind the user they can run:
-
-```bash
-python tools/process_inbox.py
-```
-
-That command classifies inbox notes, merges duplicates, and archives processed inbox originals under `06-Archive/inbox/`.
+1. **During chat:** you silently `write_inbox` when durable facts appear.
+2. **After each agent turn / session end:** Cursor runs `.cursor/hooks/auto_capture_hook.py` to distill transcript → inbox → `process_inbox`.
+3. **Manual fallback:** `python tools/process_inbox.py`

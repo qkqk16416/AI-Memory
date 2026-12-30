@@ -29,7 +29,7 @@ WRITE_ALLOWED_PREFIXES = tuple(TYPE_TO_DIR.values()) + ("06-Archive",)
 BLOCKED_WRITE_PARTS = {".git", "tools", "docs", ".obsidian", "Templates"}
 
 CLASSIFY_KEYWORDS: dict[str, tuple[str, ...]] = {
-    "profile": ("我是", "偏好", "习惯", "喜欢", "不喜欢", "沟通", "价值观", "身份"),
+    "profile": ("我是", "偏好", "习惯", "喜欢", "不喜欢", "沟通", "价值观", "身份", "自动"),
     "project": ("项目", "目标", "进度", "决策", "里程碑", "截止日期", "待办"),
     "knowledge": ("知识", "方法", "经验", "笔记", "学会", "原理", "步骤"),
     "conversation": ("对话", "结论", "约定", "上次说", "达成一致", "备忘"),

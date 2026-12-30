@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "hooks": {
+    "stop": [
+      {
+        "command": ".venv/Scripts/python.exe .cursor/hooks/auto_capture_hook.py",
+        "timeout": 120
+      }
+    ],
+    "sessionEnd": [
+      {
+        "command": ".venv/Scripts/python.exe .cursor/hooks/auto_capture_hook.py",
+        "timeout": 120
+      }
+    ]
+  }
+}
