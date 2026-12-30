@@ -98,3 +98,13 @@ pytest
 ## 设计文档
 
 见 [docs/superpowers/specs/2026-12-30-personal-ai-memory-design.md](docs/superpowers/specs/2026-12-30-personal-ai-memory-design.md)。
+
+## 补录今年工作内容
+
+推荐流程：
+
+1. 把项目总结 / 周报 / 导出笔记放进 `00-Inbox/imports/`（见该目录 README）
+2. `python tools/import_work_dump.py` → `python tools/process_inbox.py`
+3. 在 Obsidian 里审阅 `02-Projects`、`03-Knowledge`，手动改标题和合并重复项
+
+也可以直接把长文贴给 Cursor，让我按项目拆分写入记忆库（适合还没有整理成文件的材料）。
