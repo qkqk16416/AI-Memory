@@ -30,3 +30,4 @@ This repository is the user's personal long-term memory vault. Markdown files ar
 1. **During chat:** you silently `write_inbox` when durable facts appear.
 2. **After each agent turn / session end:** Cursor runs `.cursor/hooks/auto_capture_hook.py` to distill transcript → inbox → `process_inbox`.
 3. **Manual fallback:** `python tools/process_inbox.py`
+4. **Nightly GitHub sync:** Windows task `AI-Memory-GitHub-Sync` runs `tools/sync_github.ps1` at **22:00** local time (commit + push when there are changes).
