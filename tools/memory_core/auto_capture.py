@@ -145,16 +145,15 @@ def distill_candidates(candidates: list[CaptureCandidate]) -> tuple[str, str, li
     if any("偏好" in c.text or "习惯" in c.text for c in candidates):
         tags.append("偏好")
 
-    body = "\n".join(
-        [
-            "# 自动捕获（蒸馏）",
-            "",
-            *bullets,
-            "",
-            "说明：由 Cursor hook 从对话 transcript 自动提取，已过滤问答噪音和敏感信息。",
-            "",
-        ]
-    )
+    body_lines = [
+        "# 自动捕获（蒸馏）",
+        "",
+        *bullets,
+        "",
+        "说明：由 Cursor 全局 hook 从对话 transcript 自动提取，已过滤问答噪音和敏感信息。",
+        "",
+    ]
+    body = "\n".join(body_lines)
     return title, body, tags
 
 
@@ -235,6 +234,9 @@ def run_auto_capture(payload: dict[str, Any], *, root: Path | None = None) -> di
         return {"ok": True, "skipped": "no durable content"}
 
     title, body, tags = distilled
+    roots = payload.get("workspace_roots") or []
+    if roots:
+        body = body + f"\n**工作区**：{', '.join(str(r) for r in roots)}\n"
     store = MemoryStore(root)
     written = store.write_inbox(title, body, tags=tags, source="auto_capture")
     processed = store.process_inbox()
