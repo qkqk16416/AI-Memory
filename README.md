@@ -56,7 +56,7 @@ AI 读写规则见 [AGENTS.md](AGENTS.md)。
 1. **对话规则**（`.cursor/rules/memory-auto.mdc`）：助手在对话中静默 `write_inbox`
 2. **Cursor Hooks**（`.cursor/hooks.json`）：每轮 `stop` / 会话 `sessionEnd` 时从 transcript 蒸馏 → 收件箱 → 自动 `process_inbox`
 
-**全局模式（推荐）**：已在用户目录配置 Hook + Rule，任意工作区均可读写记忆库。详见 [docs/global-memory-setup.md](docs/global-memory-setup.md)。
+**全局模式（推荐）**：已在用户目录配置 Hook + Rule，任意工作区均可读写记忆库。详见 [docs/global-memory-setup.md](docs/global-memory-setup.md)。**Codex** 配置见 [docs/codex-setup.md](docs/codex-setup.md)。
 
 修改 hooks 后若未生效，请 **重启 Cursor**，并在 **Hooks** 输出通道查看是否执行成功。
 

@@ -35,4 +35,10 @@ cd C:\memory\AI-Memory
 
 导入后会进入 `00-Inbox`，再由 `process_inbox.py` 分类到 `02-Projects` / `03-Knowledge` 等。
 
+桌面「知识文档」整库导入：
+
+```powershell
+python tools\import_desktop_knowledge.py
+```
+
 **不要**放入密码、密钥、未脱敏的客户机密。
