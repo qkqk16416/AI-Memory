@@ -58,6 +58,25 @@ AI 读写规则见 [AGENTS.md](AGENTS.md)。
 
 修改 hooks 后若未生效，请重启 Cursor，并在 **Hooks** 输出通道查看是否执行成功。
 
+### 6. 每晚 22:00 自动同步 GitHub
+
+Windows 计划任务 **AI-Memory-GitHub-Sync** 会执行 `tools/sync_github.ps1`：
+
+- 有变更才 `commit` + `push`
+- 日志：`tools/.sync_github.log`（已 gitignore）
+
+手动立即同步：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\sync_github.ps1
+```
+
+重装计划任务（管理员 PowerShell 可选）：
+
+```powershell
+schtasks /Create /F /TN "AI-Memory-GitHub-Sync" /TR "powershell.exe -ExecutionPolicy Bypass -File C:\memory\AI-Memory\tools\sync_github.ps1" /SC DAILY /ST 22:00 /RL LIMITED
+```
+
 ## 目录
 
 | 目录 | 用途 |

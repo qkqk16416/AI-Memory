@@ -1,5 +1,6 @@
 # Python
 tools/.auto_capture_state.json
+tools/.sync_github.log
 .venv/
 venv/
 __pycache__/
