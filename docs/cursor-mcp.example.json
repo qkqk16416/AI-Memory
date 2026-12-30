@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ai-memory": {
+      "command": "C:\\memory\\AI-Memory\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\memory\\AI-Memory\\tools\\memory_mcp_server.py"]
+    }
+  }
+}
